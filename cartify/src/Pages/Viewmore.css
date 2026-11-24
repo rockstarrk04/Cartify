@@ -1,0 +1,249 @@
+
+.viewmore {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+
+  .card {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 550px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+    animation: fadeIn 0.5s ease;
+
+    .close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+
+      button {
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: 50%;
+        background: #f1f5f9;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+
+        &:hover {
+          background: #fee2e2;
+          transform: rotate(90deg);
+        }
+      }
+    }
+
+    .left {
+      width: 45%;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #f8fafc;
+
+      .category {
+        align-self: flex-start;
+        padding: 8px 18px;
+        margin-bottom: 25px;
+        border-radius: 30px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .image {
+        width: 100%;
+        height: 370px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        img {
+          width: 90%;
+          height: 90%;
+          object-fit: contain;
+          transition: transform 0.4s ease;
+
+          &:hover {
+            transform: scale(1.08);
+          }
+        }
+      }
+    }
+
+    .right {
+      width: 55%;
+      padding: 65px 50px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      .title {
+        margin-bottom: 20px;
+        color: #172554;
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.3;
+      }
+
+      .description {
+        margin-bottom: 30px;
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+
+      .box {
+        margin-bottom: 25px;
+
+        .rating {
+          width: fit-content;
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          padding: 12px 20px;
+          border-radius: 12px;
+          background: #fffbeb;
+          border: 1px solid #fde68a;
+
+          .rate {
+            color: #d97706;
+            font-size: 20px;
+            font-weight: 800;
+
+            &::before {
+              content: "★ ";
+            }
+          }
+
+          .count {
+            color: #78716c;
+            font-size: 13px;
+
+            &::after {
+              content: " Reviews";
+            }
+          }
+        }
+      }
+
+      .price {
+        margin-bottom: 30px;
+        color: #059669;
+        font-size: 32px;
+        font-weight: 800;
+      }
+
+      button {
+        width: fit-content;
+        padding: 14px 35px;
+        border: none;
+        border-radius: 10px;
+        background: #ef4444;
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(239, 68, 68, 0.2);
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: #dc2626;
+          transform: translateY(-3px);
+          box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        &:active {
+          transform: scale(0.96);
+        }
+      }
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 20px 12px;
+
+    .card {
+      flex-direction: column;
+
+      .left,
+      .right {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .left {
+        padding: 30px;
+
+        .image {
+          height: 280px;
+        }
+      }
+
+      .right {
+        padding: 35px 25px;
+
+        .title {
+          font-size: 24px;
+        }
+
+        .price {
+          font-size: 27px;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .card {
+      .left {
+        padding: 25px 20px;
+
+        .image {
+          height: 220px;
+        }
+      }
+
+      .right {
+        padding: 30px 20px;
+
+        .title {
+          font-size: 21px;
+        }
+
+        .description {
+          font-size: 14px;
+        }
+
+        .price {
+          font-size: 25px;
+        }
+      }
+    }
+  }
+}
