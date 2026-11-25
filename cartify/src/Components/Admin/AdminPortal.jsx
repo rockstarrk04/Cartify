@@ -5,6 +5,8 @@ import Home from '../../Pages/Home';
 import Products from '../../Pages/Products';
 import ViewMore from '../../Pages/ViewMore';
 import AddProduct from './AddProduct';
+import Users from './Users';
+import AddUsers from './AddUsers';
 
 const AdminPortal = () => {
   return (
@@ -15,6 +17,8 @@ const AdminPortal = () => {
       <Route element={<Products/>} path='/products'/>
       <Route element={<ViewMore/>} path='/viewmore/:id'/>
       <Route element={<AddProduct/>} path='/addproduct'/>
+      <Route element={<Users/>} path='/users'/>
+      <Route element={<AddUsers/>} path='/addusers'/>
     </Routes>
     </>
   )

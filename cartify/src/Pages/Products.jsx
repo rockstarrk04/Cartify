@@ -1,10 +1,11 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
-import './Products.css'
+import '../assets/style/Products.css'
 
 const Products = () => {
   let [products,setProducts] = useState([])
+  let [selectedCategory, setSelectedCategory] = useState('all')
   let fetchApi = async () => {
     let apidata = await axios.get(`http://localhost:4000/products`)
     setProducts(apidata.data)
@@ -20,6 +21,10 @@ const Products = () => {
     navigate(`/adminportal/viewmore/${id}`)
   }
 
+  let categories = [...new Set(products.map((product) => product.category).filter(Boolean))]
+  let filteredProducts = selectedCategory === 'all'
+    ? products
+    : products.filter((product) => product.category === selectedCategory)
 
   console.log(products)
   return (
@@ -30,12 +35,33 @@ const Products = () => {
             Add Product
           </button>
         </div>
-        <h1>All Products</h1>
+        <h1>{selectedCategory === 'all' ? 'All Products' : selectedCategory}</h1>
+        <div className="category-filters" aria-label="Filter products by category">
+          <button
+            type="button"
+            className="filter-button"
+            aria-pressed={selectedCategory === 'all'}
+            onClick={() => setSelectedCategory('all')}  
+          >
+            All
+          </button>
+          {categories.map((category) => (
+            <button
+              type="button"
+              className="filter-button"
+              aria-pressed={selectedCategory === category}
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
       <div className='container'>
-        {products.map((elem)=>{
+        {filteredProducts.map((elem)=>{
           let {id,title,category,price,rating,image} = elem;
           return(
-            <div className='card'>
+            <div className='card' key={id}>
               <div className='category'>{category}</div>
               <img src={image}></img>
               <div className="title">{title}</div>

@@ -217,5 +217,128 @@
       "id": 19
     }
   ],
+  "users": [
+    {
+      "firstName": "Ram",
+      "lastName": "Kumar",
+      "contactNumber": "9876543210",
+      "email": "ram@gmail.com",
+      "password": "12345678",
+      "dateOfBirth": "2004-03-04",
+      "place": "Madurai",
+      "id": 1
+    },
+    {
+      "firstName": "Vishwa",
+      "lastName": "Sone",
+      "contactNumber": "98765432456",
+      "email": "v@gmail.com",
+      "password": "123456789",
+      "dateOfBirth": "2002-11-11",
+      "place": "Maharastra",
+      "id": 2
+    },
+      {
+    "firstName": "Arun",
+    "lastName": "Kumar",
+    "contactNumber": "9876543211",
+    "email": "arun@gmail.com",
+    "password": "arun123456",
+    "dateOfBirth": "2001-05-12",
+    "place": "Chennai",
+    "id": 3
+  },
+  {
+    "firstName": "Priya",
+    "lastName": "Sharma",
+    "contactNumber": "9876543212",
+    "email": "priya@gmail.com",
+    "password": "priya123456",
+    "dateOfBirth": "2003-08-21",
+    "place": "Coimbatore",
+    "id": 4
+  },
+  {
+    "firstName": "Karthik",
+    "lastName": "Rajan",
+    "contactNumber": "9876543213",
+    "email": "karthik@gmail.com",
+    "password": "karthik123",
+    "dateOfBirth": "2000-02-15",
+    "place": "Bangalore",
+    "id": 5
+  },
+  {
+    "firstName": "Sneha",
+    "lastName": "Devi",
+    "contactNumber": "9876543214",
+    "email": "sneha@gmail.com",
+    "password": "sneha123456",
+    "dateOfBirth": "2002-09-10",
+    "place": "Madurai",
+    "id": 6
+  },
+  {
+    "firstName": "Rahul",
+    "lastName": "Verma",
+    "contactNumber": "9876543215",
+    "email": "rahul@gmail.com",
+    "password": "rahul123456",
+    "dateOfBirth": "2001-12-25",
+    "place": "Mumbai",
+    "id": 7
+  },
+  {
+    "firstName": "Divya",
+    "lastName": "Lakshmi",
+    "contactNumber": "9876543216",
+    "email": "divya@gmail.com",
+    "password": "divya123456",
+    "dateOfBirth": "2004-04-18",
+    "place": "Salem",
+    "id": 8
+  },
+  {
+    "firstName": "Sanjay",
+    "lastName": "Kumar",
+    "contactNumber": "9876543217",
+    "email": "sanjay@gmail.com",
+    "password": "sanjay123456",
+    "dateOfBirth": "1999-07-30",
+    "place": "Hyderabad",
+    "id": 9
+  },
+  {
+    "firstName": "Meena",
+    "lastName": "Rani",
+    "contactNumber": "9876543218",
+    "email": "meena@gmail.com",
+    "password": "meena123456",
+    "dateOfBirth": "2003-01-14",
+    "place": "Trichy",
+    "id": 10
+  },
+  {
+    "firstName": "Vikram",
+    "lastName": "Singh",
+    "contactNumber": "9876543219",
+    "email": "vikram@gmail.com",
+    "password": "vikram123456",
+    "dateOfBirth": "2000-06-22",
+    "place": "Pune",
+    "id": 11
+  },
+  {
+    "firstName": "Anitha",
+    "lastName": "Joseph",
+    "contactNumber": "9876543220",
+    "email": "anitha@gmail.com",
+    "password": "anitha123456",
+    "dateOfBirth": "2002-10-05",
+    "place": "Tirunelveli",
+    "id": 12
+  }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
+

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { useParams , useNavigate } from 'react-router-dom';
-import './Viewmore.css'
+import '../assets/style/Viewmore.css'
 import { toast } from 'react-toastify';
 
 const ViewMore = () => {

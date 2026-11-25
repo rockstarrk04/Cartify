@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import AdminLogin from './Admin/AdminLogin';
 import UsersLogin from './Users/UsersLogin';
+import cartifyLogo from '../assets/Images/Cartify_ Smart Shopping in Motion.png'
+import '../assets/style/LandingPage.css'
 
 const LandingPage = () => {
-  document.title = 'LandingPage'
+  document.title = 'Cartify'
 
   let [bool,setBool] = useState(true)
   let handlebool = () =>{
@@ -15,6 +17,9 @@ const LandingPage = () => {
      <>
        <div className='landingPage'> 
         <div className="container">
+          <NavLink className="landing-logo" to="/" aria-label="Cartify home">
+            <img src={cartifyLogo} alt="Cartify - Shop Smart. Live Better." />
+          </NavLink>
           <div className="btnbox">
             <button 
             onClick={handlebool}
