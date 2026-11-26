@@ -15,6 +15,7 @@ const AddUsers = () => {
     dateOfBirth: '',
     place: ''
   })
+  const [confirmPassword, setConfirmPassword] = useState('')
 
   // Handle input changes
   const handleChange = (e) => {
@@ -30,10 +31,15 @@ const AddUsers = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
 
+    if (formdata.password !== confirmPassword) {
+      toast.error('Passwords do not match')
+      return
+    }
+
     const bool = window.confirm("Do you want to add this User ?")
     if (bool) {
       try {
-        await axios.post("http://localhost:4000/users/",formdata)
+        await axios.post("http://localhost:4000/users/", formdata)
 
         toast.success('User added successfully!')
         navigate('/adminportal/users')
@@ -54,6 +60,7 @@ const AddUsers = () => {
       dateOfBirth: '',  
       place: ''
     })
+    setConfirmPassword('')
   }
 
   return (
@@ -130,6 +137,20 @@ const AddUsers = () => {
               placeholder="Enter password"
               value={formdata.password}
               onChange={handleChange}
+              required
+              minLength={6}
+            />
+          </label>
+
+          <label htmlFor="confirm-password">
+            Confirm Password
+            <input
+              id="confirm-password"
+              name="confirmPassword"
+              type="password"
+              placeholder="Confirm password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
               required
               minLength={6}
             />

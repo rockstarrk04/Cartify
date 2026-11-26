@@ -8,25 +8,24 @@
   align-items: center;
   justify-content: space-between;
 
-  background: #fff;
+  background: transparent;
   border-bottom: 1px solid #eeeae6;
 
   .logo {
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    padding: 4px;
+    overflow: hidden;
     border-radius: 10px;
-    background: #08062c;
     text-decoration: none;
-    box-shadow: 0 4px 14px rgba(38, 27, 120, 0.16);
+
 
     img {
-      width: 109px;
-      height: 64px;
-      object-fit: contain;
       display: block;
-      border-radius: 6px;
+      width: 195px;
+      height: 64px;
+      object-fit: cover;
+      object-position: center;
     }
   }
 

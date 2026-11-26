@@ -1,51 +1,165 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import '../../assets/style/Users.css'
+import DeleteIcon from '@mui/icons-material/Delete';
+import { toast } from 'react-toastify';
 
 const Users = () => {
-    const navigate = useNavigate()
+  const navigate = useNavigate()
+  const [users, setUsers] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    axios.get('http://localhost:4000/users/')
+      .then(res => setUsers(res.data))
+      .catch(err => console.error(err))
+      .finally(() => setLoading(false))
+  }, [])
+
+  const getAge = (dob) => {
+    if (!dob) return '-'
+
+    const birth = new Date(dob)
+    if (isNaN(birth.getTime())) return '-'
+
+    const today = new Date()
+    let age = today.getFullYear() - birth.getFullYear()
+
+    if (
+      today.getMonth() < birth.getMonth() ||
+      (today.getMonth() === birth.getMonth() &&
+        today.getDate() < birth.getDate())
+    ) {
+      age--
+    }
+
+    return age
+  }
+
+  const formatDate = (dob) => {
+    if (!dob) return '-'
+
+    const date = new Date(dob)
+    if (isNaN(date.getTime())) return dob
+
+    return date.toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    })
+  }
+  
+  let handleDelete = (userId , firstName) => {
+    let bool = window.confirm(`Do you want to delete ${firstName}'s data ?`)
+    if (bool) {
+      axios.delete(`http://localhost:4000/users/${userId}`)
+      toast.success(`${firstName}'s data is Deleted`)
+
+      // Updating the API without reloading
+      setUsers(users.filter(elem => elem.id !== userId))
+
+    } else {
+      toast.info(`${firstName}'s data is not Deleted`)
+    }
+  }
+
   return (
     <div className="users">
       <div className="users-container">
+
         <div className="head">
           <div>
-            <p className="eyebrow">Administration</p>
             <h1>User Management</h1>
+            <p>Manage and view all registered users</p>
           </div>
 
           <button
-            type="button"
             className="add-user-button"
             onClick={() => navigate('/adminportal/addusers')}
           >
-            <span aria-hidden="true">+</span>
-            Add User
+            <span>+</span> Add User
           </button>
         </div>
 
-        <section className="users-card" aria-label="User list">
-          <div className="users-toolbar">
-            <div className="search-field">
-              <span aria-hidden="true" className="search-icon"></span>
-              <input type="search" placeholder="Search users" aria-label="Search users" />
+        <div className="user-stats">
+          <div className="stat-card">
+            <div className="stat-icon">👥</div>
+            <div>
+              <h3>Total Users</h3>
+              <h2>{users.length}</h2>
             </div>
-            <span className="user-count">0 users</span>
+          </div>
+        </div>
+
+        <div className="display-users">
+          <div className="table-heading">
+            <h2>Registered Users</h2>
+            <span>{users.length} Users</span>
           </div>
 
-          <div className="table-wrap">
+          <div className="table-responsive">
             <table>
               <thead>
                 <tr>
-                  <th>User</th>
+                  <th>SI.NO</th>
+                  <th>Username</th>
                   <th>Contact</th>
+                  <th>Email</th>
+                  <th>Password</th>
                   <th>Place</th>
-                  <th>Date of birth</th>
-                  <th aria-label="Actions"></th>
+                  <th>Date of Birth</th>
+                  <th>Age</th>
+                  <th>Delete</th>
                 </tr>
               </thead>
+
+              <tbody>
+                {loading ? (
+                  <tr>
+                    <td colSpan="8" className="table-message">
+                      Loading users...
+                    </td>
+                  </tr>
+                ) : users.length === 0 ? (
+                  <tr>
+                    <td colSpan="9" className="table-message">
+                      <b>No users found</b>
+                    </td>
+                  </tr>
+                ) : (
+                  users.map((user, index) => (
+                    <tr key={user.id}>
+                      <td>
+                        <span className="serial-number">
+                          {index + 1}
+                        </span>
+                      </td>
+
+                      <td className="username">
+                        {[user.firstName, user.lastName]
+                          .filter(Boolean).join(' ') || '-'}
+                      </td>
+
+                      <td>{user.contactNumber || '-'}</td>
+                      <td>{user.email || '-'}</td>
+                      <td onClick={() => alert(user.password)}>**********</td>
+                      <td>{user.place || '-'}</td>
+                      <td>{formatDate(user.dateOfBirth)}</td>
+                      <td>
+                        <span className="age-badge">
+                          {getAge(user.dateOfBirth)}
+                        </span>
+                      </td>
+                      <td className="delete-icon-cell" onClick={() => handleDelete(user.id,user.firstName)}><DeleteIcon/></td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
             </table>
           </div>
-        </section>
+        </div>
+
       </div>
     </div>
   )

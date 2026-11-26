@@ -215,6 +215,150 @@
         "count": 101
       },
       "id": 19
+    },
+    {
+      "id": 20,
+      "title": "Women's Floral Summer Dress",
+      "price": 129,
+      "description": "A lightweight floral dress with a comfortable fit, perfect for warm days, weekend outings, and casual events.",
+      "category": "women's clothing",
+      "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.4,
+        "count": 86
+      }
+    },
+    {
+      "id": 21,
+      "title": "Wireless Over-Ear Headphones",
+      "price": 249,
+      "description": "Comfortable over-ear headphones with wireless listening, clear sound, and a foldable design for everyday use.",
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.6,
+        "count": 214
+      }
+    },
+    {
+      "id": 22,
+      "title": "Minimalist Stainless Steel Watch",
+      "price": 189,
+      "description": "A clean, versatile wristwatch with a stainless steel case and an easy-to-read dial for work or weekends.",
+      "category": "jewelery",
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.3,
+        "count": 132
+      }
+    },
+    {
+      "id": 23,
+      "title": "Classic Cotton Crew Neck T-Shirt",
+      "price": 35,
+      "description": "A soft, breathable cotton crew neck tee with a relaxed everyday fit. Easy to layer or wear on its own.",
+      "category": "men's clothing",
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.2,
+        "count": 97
+      }
+    },
+    {
+      "id": 24,
+      "title": "Compact Mirrorless Digital Camera",
+      "price": 849,
+      "description": "A compact camera for travel and everyday photography, featuring a sharp image sensor and intuitive controls.",
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.7,
+        "count": 68
+      }
+    },
+    {
+      "id": 25,
+      "title": "Classic Cat-Eye Sunglasses",
+      "price": 79,
+      "description": "Lightweight cat-eye sunglasses with UV protection and a timeless frame for sunny days.",
+      "category": "jewelery",
+      "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.1,
+        "count": 143
+      }
+    },
+    {
+      "id": 26,
+      "title": "Everyday Red Running Sneakers",
+      "price": 115,
+      "description": "Lightweight running sneakers with a cushioned sole and breathable upper for comfortable daily movement.",
+      "category": "men's clothing",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.5,
+        "count": 176
+      }
+    },
+    {
+      "id": 27,
+      "title": "Structured Everyday Shoulder Bag",
+      "price": 149,
+      "description": "A versatile shoulder bag with a structured shape and roomy interior for carrying daily essentials.",
+      "category": "women's clothing",
+      "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.4,
+        "count": 119
+      }
+    },
+    {
+      "id": 28,
+      "title": "Portable Bluetooth Speaker",
+      "price": 99,
+      "description": "A compact wireless speaker with room-filling sound and a portable design for listening at home or on the go.",
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.3,
+        "count": 155
+      }
+    },
+    {
+      "id": 29,
+      "title": "Gold-Plated Layered Necklace",
+      "price": 89,
+      "description": "A delicate layered necklace with a polished gold-plated finish, suitable for everyday outfits and special occasions.",
+      "category": "jewelery",
+      "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.5,
+        "count": 104
+      }
+    },
+    {
+      "id": 30,
+      "title": "Men's Lightweight Zip-Up Hoodie",
+      "price": 72,
+      "description": "A soft, lightweight hoodie with a full zipper and practical pockets for layering in cool weather.",
+      "category": "men's clothing",
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.2,
+        "count": 91
+      }
+    },
+    {
+      "id": 31,
+      "title": "Lightweight Wireless Earbuds",
+      "price": 129,
+      "description": "Compact wireless earbuds with a comfortable fit and a portable charging case for listening throughout the day.",
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=640&q=80",
+      "rating": {
+        "rate": 4.4,
+        "count": 188
+      }
     }
   ],
   "users": [
@@ -223,122 +367,11 @@
       "lastName": "Kumar",
       "contactNumber": "9876543210",
       "email": "ram@gmail.com",
-      "password": "12345678",
+      "password": "1234567890",
       "dateOfBirth": "2004-03-04",
-      "place": "Madurai",
+      "place": "Bengaluru",
       "id": 1
-    },
-    {
-      "firstName": "Vishwa",
-      "lastName": "Sone",
-      "contactNumber": "98765432456",
-      "email": "v@gmail.com",
-      "password": "123456789",
-      "dateOfBirth": "2002-11-11",
-      "place": "Maharastra",
-      "id": 2
-    },
-      {
-    "firstName": "Arun",
-    "lastName": "Kumar",
-    "contactNumber": "9876543211",
-    "email": "arun@gmail.com",
-    "password": "arun123456",
-    "dateOfBirth": "2001-05-12",
-    "place": "Chennai",
-    "id": 3
-  },
-  {
-    "firstName": "Priya",
-    "lastName": "Sharma",
-    "contactNumber": "9876543212",
-    "email": "priya@gmail.com",
-    "password": "priya123456",
-    "dateOfBirth": "2003-08-21",
-    "place": "Coimbatore",
-    "id": 4
-  },
-  {
-    "firstName": "Karthik",
-    "lastName": "Rajan",
-    "contactNumber": "9876543213",
-    "email": "karthik@gmail.com",
-    "password": "karthik123",
-    "dateOfBirth": "2000-02-15",
-    "place": "Bangalore",
-    "id": 5
-  },
-  {
-    "firstName": "Sneha",
-    "lastName": "Devi",
-    "contactNumber": "9876543214",
-    "email": "sneha@gmail.com",
-    "password": "sneha123456",
-    "dateOfBirth": "2002-09-10",
-    "place": "Madurai",
-    "id": 6
-  },
-  {
-    "firstName": "Rahul",
-    "lastName": "Verma",
-    "contactNumber": "9876543215",
-    "email": "rahul@gmail.com",
-    "password": "rahul123456",
-    "dateOfBirth": "2001-12-25",
-    "place": "Mumbai",
-    "id": 7
-  },
-  {
-    "firstName": "Divya",
-    "lastName": "Lakshmi",
-    "contactNumber": "9876543216",
-    "email": "divya@gmail.com",
-    "password": "divya123456",
-    "dateOfBirth": "2004-04-18",
-    "place": "Salem",
-    "id": 8
-  },
-  {
-    "firstName": "Sanjay",
-    "lastName": "Kumar",
-    "contactNumber": "9876543217",
-    "email": "sanjay@gmail.com",
-    "password": "sanjay123456",
-    "dateOfBirth": "1999-07-30",
-    "place": "Hyderabad",
-    "id": 9
-  },
-  {
-    "firstName": "Meena",
-    "lastName": "Rani",
-    "contactNumber": "9876543218",
-    "email": "meena@gmail.com",
-    "password": "meena123456",
-    "dateOfBirth": "2003-01-14",
-    "place": "Trichy",
-    "id": 10
-  },
-  {
-    "firstName": "Vikram",
-    "lastName": "Singh",
-    "contactNumber": "9876543219",
-    "email": "vikram@gmail.com",
-    "password": "vikram123456",
-    "dateOfBirth": "2000-06-22",
-    "place": "Pune",
-    "id": 11
-  },
-  {
-    "firstName": "Anitha",
-    "lastName": "Joseph",
-    "contactNumber": "9876543220",
-    "email": "anitha@gmail.com",
-    "password": "anitha123456",
-    "dateOfBirth": "2002-10-05",
-    "place": "Tirunelveli",
-    "id": 12
-  }
+    }
   ],
   "$schema": "./node_modules/json-server/schema.json"
 }
-
