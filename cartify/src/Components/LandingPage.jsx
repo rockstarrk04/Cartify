@@ -17,9 +17,6 @@ const LandingPage = () => {
      <>
        <div className='landingPage'> 
         <div className="container">
-          <NavLink className="landing-logo" to="/" aria-label="Cartify home">
-            <img src={cartifyLogo} alt="Cartify - Shop Smart. Live Better." />
-          </NavLink>
           <div className="btnbox">
             <button 
             onClick={handlebool}

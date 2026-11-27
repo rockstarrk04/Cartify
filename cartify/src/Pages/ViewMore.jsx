@@ -4,11 +4,12 @@ import { useParams , useNavigate } from 'react-router-dom';
 import '../assets/style/Viewmore.css'
 import { toast } from 'react-toastify';
 
-const ViewMore = () => {
+const ViewMore = ({ isAdmin = false }) => {
     let params = useParams()
     let productId = params.id
     // console.log(productId);
     const navigate = useNavigate();
+    const productsPath = isAdmin ? '/adminportal/products' : '/usersportal/products'
 
     let [oneProduct , setoneProduct] = useState({})
     let fetchSingleProduct = async () => {
@@ -26,7 +27,7 @@ const ViewMore = () => {
       if (bool) {
         await axios.delete(`http://localhost:4000/products/${productId}`)
         toast.info('Product is deleted')
-        navigate('/adminportal/products')
+        navigate(productsPath)
       } else {
         toast.info("Product is not deleted")
       }
@@ -37,7 +38,7 @@ const ViewMore = () => {
       <div className="viewmore">
         <div className="card">
           <div className="close">
-            <button onClick={() => navigate('/adminportal/products')}>❌</button>
+            <button onClick={() => navigate(productsPath)}>❌</button>
           </div>
           <div className="left">
             <div className="category">{category}</div>
@@ -55,7 +56,7 @@ const ViewMore = () => {
               </div>
             </div>
             <div className="price">Rs.{price}.00/-</div>
-            <button onClick={handleDelete}>Delete Product</button>
+            {isAdmin && <button onClick={handleDelete}>Delete Product</button>}
           </div>
         </div>
       </div>

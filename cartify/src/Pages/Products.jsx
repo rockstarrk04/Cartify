@@ -3,7 +3,8 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import '../assets/style/Products.css'
 
-const Products = () => {
+const Products = ({ isAdmin = false }) => {
+  const portalBase = isAdmin ? '/adminportal' : '/usersportal'
   let [products,setProducts] = useState([])
   let [selectedCategory, setSelectedCategory] = useState('all')
   let fetchApi = async () => {
@@ -18,7 +19,7 @@ const Products = () => {
 
   const navigate = useNavigate()
   let handleViewmorebtn = (id) => {
-    navigate(`/adminportal/viewmore/${id}`)
+    navigate(`${portalBase}/viewmore/${id}`)
   }
 
   let categories = [...new Set(products.map((product) => product.category).filter(Boolean))]
@@ -30,11 +31,13 @@ const Products = () => {
   return (
     <>
       <div className='products'>
-        <div className="head">
-          <button onClick={() => navigate('/adminportal/addproduct')}>
-            Add Product
-          </button>
-        </div>
+        {isAdmin && (
+          <div className="head">
+            <button onClick={() => navigate(`${portalBase}/addproduct`)}>
+              Add Product
+            </button>
+          </div>
+        )}
         <h1>{selectedCategory === 'all' ? 'All Products' : selectedCategory}</h1>
         <div className="category-filters" aria-label="Filter products by category">
           <button

@@ -87,7 +87,9 @@ const products = [
 const imageUrl = (photoId, width = 720) =>
   `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`
 
-const Home = () => {
+const Home = ({ portalBase = '/adminportal' }) => {
+  const productsPath = `${portalBase}/products`
+
   return (
     <main className="shop-home">
       <section className="shop-hero">
@@ -168,7 +170,7 @@ const Home = () => {
             <p className="shop-eyebrow">Find your kind of thing</p>
             <h2>Shop by category</h2>
           </div>
-          <Link className="shop-text-link" to="/adminportal/products">
+          <Link className="shop-text-link" to={productsPath}>
             Browse everything <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -176,7 +178,7 @@ const Home = () => {
           {categories.map((category) => (
             <Link
               className="shop-category-card"
-              to="/adminportal/products"
+              to={productsPath}
               key={category.name}
             >
               <img
@@ -200,7 +202,7 @@ const Home = () => {
             <p className="shop-eyebrow">Just landed</p>
             <h2>New arrivals</h2>
           </div>
-          <Link className="shop-text-link" to="/adminportal/products">
+          <Link className="shop-text-link" to={productsPath}>
             View all products <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -209,7 +211,7 @@ const Home = () => {
             <article className="shop-product-card" key={product.name}>
               <Link
                 className="shop-product-image"
-                to="/adminportal/products"
+                to={productsPath}
                 aria-label={`View ${product.name}`}
               >
                 <img
@@ -223,7 +225,7 @@ const Home = () => {
               <div className="shop-product-details">
                 <p className="shop-product-category">{product.category}</p>
                 <h3>
-                  <Link to="/adminportal/products">{product.name}</Link>
+                  <Link to={productsPath}>{product.name}</Link>
                 </h3>
                 <div className="shop-product-rating">
                   <span aria-label="Rated 5 out of 5">★★★★★</span>
@@ -250,7 +252,7 @@ const Home = () => {
             <p className="shop-eyebrow">The weekend edit</p>
             <h2>Good things.<br />Better prices.</h2>
             <p>Save up to 30% on selected everyday favorites.</p>
-            <Link className="shop-button shop-button-light" to="/adminportal/products">
+            <Link className="shop-button shop-button-light" to={productsPath}>
               Shop the edit <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -265,7 +267,7 @@ const Home = () => {
             <p className="shop-eyebrow">The new season</p>
             <h2>Made to move<br />with you.</h2>
             <p>Meet the pieces you'll reach for on repeat.</p>
-            <Link className="shop-button shop-button-light" to="/adminportal/products">
+            <Link className="shop-button shop-button-light" to={productsPath}>
               Explore the collection <span aria-hidden="true">→</span>
             </Link>
           </div>

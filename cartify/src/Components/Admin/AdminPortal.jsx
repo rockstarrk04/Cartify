@@ -1,5 +1,5 @@
 import React from 'react'
-import Navbar from '../Navbar/Navbar';
+import AdminNavbar from '../Navbar/AdminNavbar';
 import { Route, Routes } from 'react-router-dom';
 import Home from '../../Pages/Home';
 import Products from '../../Pages/Products';
@@ -11,11 +11,11 @@ import AddUsers from './AddUsers';
 const AdminPortal = () => {
   return (
     <>
-     <Navbar/>
+     <AdminNavbar/>
     <Routes>
-      <Route element={<Home/>} path='/'/>
-      <Route element={<Products/>} path='/products'/>
-      <Route element={<ViewMore/>} path='/viewmore/:id'/>
+      <Route element={<Home portalBase="/adminportal" />} path='/'/>
+      <Route element={<Products isAdmin />} path='/products'/>
+      <Route element={<ViewMore isAdmin />} path='/viewmore/:id'/>
       <Route element={<AddProduct/>} path='/addproduct'/>
       <Route element={<Users/>} path='/users'/>
       <Route element={<AddUsers/>} path='/addusers'/>

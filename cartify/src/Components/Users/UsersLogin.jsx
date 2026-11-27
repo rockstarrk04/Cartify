@@ -1,14 +1,109 @@
-import React from 'react'
+
+import axios from 'axios'
+import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
 
 const UsersLogin = () => {
+  let navigate = useNavigate()
+
+  let [userdata, setuserdata] = useState([])
+
+  const fetchApi = async () => {
+    try {
+      let userApi = await axios.get(`http://localhost:4000/users`)
+      setuserdata(userApi.data)
+    } catch (error) {
+      toast.error(`Failed to Fetch: ${error.message}`)
+    }
+  }
+
+  useEffect(() => {
+    fetchApi()
+  }, [])
+
+  // Collect all email and password
+  let allUserEmail = userdata.map(elem => elem.email)
+  let allUserPassword = userdata.map(elem => elem.password)
+
+  // Collect input values
+  let [formdata, setFormdata] = useState({
+    email: "",
+    password: ""
+  })
+
+  let handleInput = (e) => {
+    setFormdata({
+      ...formdata,
+      [e.target.name]: e.target.value
+    })
+  }
+
+  let handleSubmit = (e) => {
+    e.preventDefault()
+
+    let { email, password } = formdata
+
+    // Check email and password indexes
+    let emailIndex = allUserEmail.indexOf(email)
+    let passwordIndex = allUserPassword.indexOf(password)
+
+    // Check whether both belong to the same user
+    let user = userdata.find(
+      elem => elem.email === email && elem.password === password
+    )
+
+    if (user) {
+      toast.success("Login Successful!")
+
+      // Navigate to dashboard
+      navigate('/usersportal')
+
+    } else if (emailIndex === -1) {
+      toast.error("Email Not Found!")
+
+    } else if (passwordIndex === -1) {
+      toast.error("Incorrect Password!")
+
+    } else {
+      toast.error("Email and Password Do Not Match!")
+    }
+
+    // Clear form
+    setFormdata({
+      email: "",
+      password: ""
+    })
+  }
+
   return (
     <>
-    
-        <form autoComplete="off">
-            <input type='email' placeholder='User Email Address' autoComplete="off"></input>
-            <input type='password' placeholder='Enter Password' autoComplete="off"></input>
-            <button>User Login</button>
-        </form>
+      <form
+        autoComplete="off"
+        onSubmit={handleSubmit}
+      >
+        <input
+          onChange={handleInput}
+          name="email"
+          type="email"
+          value={formdata.email}
+          placeholder="User Email Address"
+          autoComplete="off"
+          required
+        />
+
+        <input
+          onChange={handleInput}
+          type="password"
+          name="password"
+          value={formdata.password}
+          placeholder="Enter Password"
+          autoComplete="off"
+          required
+        />
+
+        <button type="submit">User Login</button>
+      </form>
     </>
   )
 }
