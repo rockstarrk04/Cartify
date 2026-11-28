@@ -1,4 +1,3 @@
-import React from 'react'
 import { NavLink } from 'react-router-dom'
 import cartifyLogo from '../../assets/Images/Cartify_ Smart Shopping in Motion.png'
 import '../../assets/style/Navbar.css'
@@ -13,7 +12,7 @@ const UserNavbar = () => {
         <ul>
           <li><NavLink to="/usersportal/">Home</NavLink></li>
           <li><NavLink to="/usersportal/products">Products</NavLink></li>
-          <li><NavLink to="/usersportal/cart">Cart</NavLink></li>
+          <li><NavLink to="/usersportal/about">About Us</NavLink></li>
           <li><NavLink to="/">Logout</NavLink></li>
         </ul>
       </div>

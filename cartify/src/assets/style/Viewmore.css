@@ -39,6 +39,7 @@
           background: #fee2e2;
           transform: rotate(90deg);
         }
+
       }
     }
 
@@ -233,5 +234,26 @@
         }
       }
     }
+  }
+
+  .viewmore-message {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .viewmore-message button {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    background: #1d4ed8;
+    font: inherit;
+    cursor: pointer;
   }
 }

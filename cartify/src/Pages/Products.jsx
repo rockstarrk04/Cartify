@@ -1,33 +1,47 @@
 import axios from 'axios';
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import '../assets/style/Products.css'
 
 const Products = ({ isAdmin = false }) => {
   const portalBase = isAdmin ? '/adminportal' : '/usersportal'
-  let [products,setProducts] = useState([])
-  let [selectedCategory, setSelectedCategory] = useState('all')
-  let fetchApi = async () => {
-    let apidata = await axios.get(`http://localhost:4000/products`)
-    setProducts(apidata.data)
-  };
+  const [products, setProducts] = useState([])
+  const [selectedCategory, setSelectedCategory] = useState('all')
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
-  useEffect(()=>{
-    fetchApi()
+  useEffect(() => {
+    let active = true
 
-  },[]);
+    axios.get('http://localhost:4000/products')
+      .then(response => {
+        if (active) setProducts(response.data)
+      })
+      .catch(error => {
+        if (active) {
+          console.error('Failed to load products:', error)
+          setLoadError('Failed to load products. Please try again.')
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
 
   const navigate = useNavigate()
-  let handleViewmorebtn = (id) => {
+  const handleViewmorebtn = (id) => {
     navigate(`${portalBase}/viewmore/${id}`)
   }
 
-  let categories = [...new Set(products.map((product) => product.category).filter(Boolean))]
-  let filteredProducts = selectedCategory === 'all'
+  const categories = [...new Set(products.map(product => product.category).filter(Boolean))]
+  const filteredProducts = selectedCategory === 'all'
     ? products
-    : products.filter((product) => product.category === selectedCategory)
+    : products.filter(product => product.category === selectedCategory)
 
-  console.log(products)
   return (
     <>
       <div className='products'>
@@ -60,13 +74,18 @@ const Products = ({ isAdmin = false }) => {
             </button>
           ))}
         </div>
-      <div className='container'>
-        {filteredProducts.map((elem)=>{
-          let {id,title,category,price,rating,image} = elem;
-          return(
+      {loading ? (
+        <p role="status">Loading products...</p>
+      ) : loadError ? (
+        <p role="alert">{loadError}</p>
+      ) : filteredProducts.length === 0 ? (
+        <p role="status">No products found.</p>
+      ) : (
+        <div className='container'>
+          {filteredProducts.map(({ id, title, category, price, rating, image }) => (
             <div className='card' key={id}>
               <div className='category'>{category}</div>
-              <img src={image}></img>
+              <img src={image} alt={title} />
               <div className="title">{title}</div>
               <div className='box'>
                 <div className='rating'>{rating.rate}</div>
@@ -74,16 +93,14 @@ const Products = ({ isAdmin = false }) => {
               </div>
               <div className='price'>Rs.{price}.00/-</div>
               <div className="btn">
-                <button type='submit' onClick={()=>handleViewmorebtn(id)}>
+                <button type='button' onClick={() => handleViewmorebtn(id)}>
                   View More
                 </button>
               </div>
-
             </div>
-          )
-
-        })}
-      </div>
+          ))}
+        </div>
+      )}
       </div>
     </>
   )

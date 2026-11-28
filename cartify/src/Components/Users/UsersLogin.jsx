@@ -1,25 +1,35 @@
 
 import axios from 'axios'
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 
 const UsersLogin = () => {
   let navigate = useNavigate()
 
-  let [userdata, setuserdata] = useState([])
-
-  const fetchApi = async () => {
-    try {
-      let userApi = await axios.get(`http://localhost:4000/users`)
-      setuserdata(userApi.data)
-    } catch (error) {
-      toast.error(`Failed to Fetch: ${error.message}`)
-    }
-  }
+  const [userdata, setUserData] = useState([])
+  const [usersStatus, setUsersStatus] = useState('loading')
 
   useEffect(() => {
-    fetchApi()
+    let active = true
+
+    axios.get('http://localhost:4000/users')
+      .then(response => {
+        if (active) {
+          setUserData(response.data)
+          setUsersStatus('success')
+        }
+      })
+      .catch(error => {
+        if (active) {
+          toast.error(`Failed to Fetch: ${error.message}`)
+          setUsersStatus('error')
+        }
+      })
+
+    return () => {
+      active = false
+    }
   }, [])
 
   // Collect all email and password
@@ -102,7 +112,12 @@ const UsersLogin = () => {
           required
         />
 
-        <button type="submit">User Login</button>
+        {usersStatus === 'error' && (
+          <p role="alert">Unable to load users. Please try again later.</p>
+        )}
+        <button type="submit" disabled={usersStatus !== 'success'}>
+          {usersStatus === 'loading' ? 'Loading users...' : 'User Login'}
+        </button>
       </form>
     </>
   )

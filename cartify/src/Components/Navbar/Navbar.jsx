@@ -1,18 +1,20 @@
-import React from 'react'
-import { NavLink } from 'react-router-dom';
-import cartifyLogo from '../../assets/Images/Cartify_ Smart Shopping in Motion.png'
-import '../../assets/style/Navbar.css'
+import { useLocation } from 'react-router-dom'
+import AdminNavbar from './AdminNavbar'
+import UserNavbar from './UserNavbar'
 
 const Navbar = () => {
-  return (
-    <>
-      <div className='navbar'>
-        <NavLink className="logo" to="/adminportal/" aria-label="Cartify home">
-          <img src={cartifyLogo} alt="Cartify - Shop Smart. Live Better." />
-        </NavLink>
-      </div>
-    </>
-  )
+  const locationObj = useLocation()
+  const path = locationObj.pathname
+
+  if (path === '/adminportal' || path.startsWith('/adminportal/')) {
+    return <AdminNavbar />
+  }
+
+  if (path === '/usersportal' || path.startsWith('/usersportal/')) {
+    return <UserNavbar />
+  }
+
+  return null
 }
 
 export default Navbar

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import '../assets/style/Home.css'
 
 const categories = [
   {

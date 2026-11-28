@@ -1,10 +1,13 @@
-.shop-home {`n  --shop-ink: #1d1b19;
+.shop-home {
+  --shop-ink: #1d1b19;
   --shop-muted: #77716a;
   --shop-accent: #d65b3b;
   --shop-line: #eeeae6;
   color: var(--shop-ink);
   background: #fff;
-  font-family: inherit;`n`n.shop-hero {
+  font-family: inherit;
+
+  .shop-hero {
   width: min(1440px, calc(100% - 64px));
   min-height: 520px;
   margin: 24px auto 0;

@@ -1,12 +1,13 @@
-import React, { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom';
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom';
 import AdminLogin from './Admin/AdminLogin';
 import UsersLogin from './Users/UsersLogin';
-import cartifyLogo from '../assets/Images/Cartify_ Smart Shopping in Motion.png'
 import '../assets/style/LandingPage.css'
 
 const LandingPage = () => {
-  document.title = 'Cartify'
+  useEffect(() => {
+    document.title = 'Cartify'
+  }, [])
 
   let [bool,setBool] = useState(true)
   let handlebool = () =>{

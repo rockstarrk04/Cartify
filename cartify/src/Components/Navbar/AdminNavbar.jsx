@@ -1,4 +1,3 @@
-import React from 'react'
 import { NavLink } from 'react-router-dom'
 import cartifyLogo from '../../assets/Images/Cartify_ Smart Shopping in Motion.png'
 import '../../assets/style/Navbar.css'

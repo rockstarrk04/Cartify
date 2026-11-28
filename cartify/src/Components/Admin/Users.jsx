@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import '../../assets/style/Users.css'
@@ -9,12 +9,28 @@ const Users = () => {
   const navigate = useNavigate()
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   useEffect(() => {
+    let active = true
+
     axios.get('http://localhost:4000/users/')
-      .then(res => setUsers(res.data))
-      .catch(err => console.error(err))
-      .finally(() => setLoading(false))
+      .then(res => {
+        if (active) setUsers(res.data)
+      })
+      .catch(error => {
+        if (active) {
+          console.error('Failed to load users:', error)
+          setLoadError('Failed to load users. Please try again.')
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
   }, [])
 
   const getAge = (dob) => {
@@ -50,17 +66,20 @@ const Users = () => {
     })
   }
   
-  let handleDelete = (userId , firstName) => {
-    let bool = window.confirm(`Do you want to delete ${firstName}'s data ?`)
-    if (bool) {
-      axios.delete(`http://localhost:4000/users/${userId}`)
-      toast.success(`${firstName}'s data is Deleted`)
-
-      // Updating the API without reloading
-      setUsers(users.filter(elem => elem.id !== userId))
-
-    } else {
+  const handleDelete = async (userId, firstName) => {
+    const confirmed = window.confirm(`Do you want to delete ${firstName}'s data ?`)
+    if (!confirmed) {
       toast.info(`${firstName}'s data is not Deleted`)
+      return
+    }
+
+    try {
+      await axios.delete(`http://localhost:4000/users/${userId}`)
+      setUsers(currentUsers => currentUsers.filter(user => user.id !== userId))
+      toast.success(`${firstName}'s data is Deleted`)
+    } catch (error) {
+      console.error(`Failed to delete ${firstName}'s data:`, error)
+      toast.error(`Failed to delete ${firstName}'s data. Please try again.`)
     }
   }
 
@@ -117,8 +136,14 @@ const Users = () => {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan="8" className="table-message">
+                    <td colSpan="9" className="table-message">
                       Loading users...
+                    </td>
+                  </tr>
+                ) : loadError ? (
+                  <tr>
+                    <td colSpan="9" className="table-message" role="alert">
+                      {loadError}
                     </td>
                   </tr>
                 ) : users.length === 0 ? (

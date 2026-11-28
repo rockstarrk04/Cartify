@@ -36,31 +36,17 @@ const AddUsers = () => {
       return
     }
 
-    const bool = window.confirm("Do you want to add this User ?")
-    if (bool) {
-      try {
-        await axios.post("http://localhost:4000/users/", formdata)
+    const confirmed = window.confirm("Do you want to add this User ?")
+    if (!confirmed) return
 
-        toast.success('User added successfully!')
-        navigate('/adminportal/users')
-        
-      } catch (error) {
-        console.error("Error Adding User : ",error);
-        toast.error("Failed to add user")
-      }
-    } 
-
-    // Reset form
-    setFormData({
-      firstName: '',
-      lastName: '',
-      contactNumber: '',
-      email: '',
-      password: '',
-      dateOfBirth: '',  
-      place: ''
-    })
-    setConfirmPassword('')
+    try {
+      await axios.post("http://localhost:4000/users/", formdata)
+      toast.success('User added successfully!')
+      navigate('/adminportal/users')
+    } catch (error) {
+      console.error("Error Adding User :", error)
+      toast.error("Failed to add user")
+    }
   }
 
   return (
