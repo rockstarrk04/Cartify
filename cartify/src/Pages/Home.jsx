@@ -1,5 +1,9 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../assets/style/Home.css'
+import { api } from '../config/api'
+import { formatCurrency } from '../utils/format'
+import SafeImage from '../Components/SafeImage'
 
 const categories = [
   {
@@ -28,68 +32,29 @@ const categories = [
   },
 ]
 
-const products = [
-  {
-    name: 'Everyday Essential Hoodie',
-    category: 'Relaxed fit · Oatmeal',
-    price: '$59.99',
-    oldPrice: '$74.99',
-    badge: 'BESTSELLER',
-    reviews: 128,
-    image: 'photo-1556821840-3a63f95609a7',
-  },
-  {
-    name: 'Air Motion Sneakers',
-    category: 'Lightweight · Cloud white',
-    price: '$129.99',
-    oldPrice: '$159.99',
-    badge: '−20%',
-    reviews: 96,
-    image: 'photo-1542291026-7eec264c27ff',
-  },
-  {
-    name: 'Studio Wireless Headphones',
-    category: 'Over-ear · Midnight',
-    price: '$89.99',
-    oldPrice: '',
-    badge: 'NEW',
-    reviews: 74,
-    image: 'photo-1505740420928-5e560c06d30e',
-  },
-  {
-    name: 'Series 9 Smartwatch',
-    category: 'Smart watch · Graphite',
-    price: '$199.99',
-    oldPrice: '$229.99',
-    badge: '−13%',
-    reviews: 53,
-    image: 'photo-1523275335684-37898b6baf30',
-  },
-  {
-    name: 'Daytrip Water Bottle',
-    category: 'Insulated · Soft black',
-    price: '$24.99',
-    oldPrice: '',
-    badge: 'NEW',
-    reviews: 42,
-    image: 'photo-1602143407151-7111542de6e8',
-  },
-  {
-    name: 'Everyday Sunglasses',
-    category: 'UV protection · Tortoise',
-    price: '$39.99',
-    oldPrice: '$49.99',
-    badge: '−20%',
-    reviews: 61,
-    image: 'photo-1511499767150-a48a237f0083',
-  },
-]
-
 const imageUrl = (photoId, width = 720) =>
   `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=85`
 
 const Home = ({ portalBase = '/adminportal' }) => {
   const productsPath = `${portalBase}/products`
+  const [featuredProducts, setFeaturedProducts] = useState([])
+  const [featuredLoading, setFeaturedLoading] = useState(true)
+  const [featuredError, setFeaturedError] = useState('')
+
+  useEffect(() => {
+    const controller = new AbortController()
+    api.get('/products', { signal: controller.signal })
+      .then((response) => setFeaturedProducts(response.data.slice(0, 6)))
+      .catch((error) => {
+        if (error.code !== 'ERR_CANCELED') {
+          setFeaturedError('Featured products could not be loaded.')
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setFeaturedLoading(false)
+      })
+    return () => controller.abort()
+  }, [])
 
   return (
     <main className="shop-home">
@@ -115,9 +80,9 @@ const Home = ({ portalBase = '/adminportal' }) => {
           </div>
           <div className="shop-social-proof">
             <div className="shop-avatar-stack" aria-hidden="true">
-              <img src={imageUrl('photo-1534528741775-53994a69daeb', 80)} alt="" />
-              <img src={imageUrl('photo-1500648767791-00dcc994a43e', 80)} alt="" />
-              <img src={imageUrl('photo-1531123897727-8f129e1688ce', 80)} alt="" />
+              <SafeImage src={imageUrl('photo-1534528741775-53994a69daeb', 80)} alt="" />
+              <SafeImage src={imageUrl('photo-1500648767791-00dcc994a43e', 80)} alt="" />
+              <SafeImage src={imageUrl('photo-1531123897727-8f129e1688ce', 80)} alt="" />
             </div>
             <p>
               <strong>50,000+</strong> happy customers and counting
@@ -126,7 +91,7 @@ const Home = ({ portalBase = '/adminportal' }) => {
         </div>
 
         <div className="shop-hero-visual">
-          <img
+          <SafeImage
             className="shop-hero-image"
             src={imageUrl('photo-1529139574466-a303027c1d8b', 1400)}
             alt="Model wearing a modern everyday outfit"
@@ -149,7 +114,7 @@ const Home = ({ portalBase = '/adminportal' }) => {
       <section className="shop-benefits" aria-label="Our shopping benefits">
         <div className="shop-benefit">
           <span className="shop-benefit-icon" aria-hidden="true">↗</span>
-          <span><strong>Free shipping</strong><small>On orders over $50</small></span>
+          <span><strong>Free shipping</strong><small>On orders over ₹50</small></span>
         </div>
         <div className="shop-benefit">
           <span className="shop-benefit-icon" aria-hidden="true">◇</span>
@@ -182,7 +147,7 @@ const Home = ({ portalBase = '/adminportal' }) => {
               to={productsPath}
               key={category.name}
             >
-              <img
+              <SafeImage
                 src={imageUrl(category.image, 520)}
                 alt=""
                 loading="lazy"
@@ -208,33 +173,36 @@ const Home = ({ portalBase = '/adminportal' }) => {
           </Link>
         </div>
         <div className="shop-product-grid">
-          {products.map((product) => (
-            <article className="shop-product-card" key={product.name}>
+          {featuredLoading ? (
+            <p role="status">Loading featured products...</p>
+          ) : featuredError ? (
+            <p role="alert">{featuredError}</p>
+          ) : featuredProducts.map((product) => (
+            <article className="shop-product-card" key={product.id}>
               <Link
                 className="shop-product-image"
-                to={productsPath}
-                aria-label={`View ${product.name}`}
+                to={`${portalBase}/viewmore/${product.id}`}
+                aria-label={`View ${product.title}`}
               >
-                <img
-                  src={imageUrl(product.image, 640)}
-                  alt={product.name}
+                <SafeImage
+                  src={product.image}
+                  alt={product.title}
                   loading="lazy"
                 />
-                <span className="shop-product-badge">{product.badge}</span>
+                <span className="shop-product-badge">NEW</span>
                 <span className="shop-product-favorite" aria-hidden="true">♡</span>
               </Link>
               <div className="shop-product-details">
                 <p className="shop-product-category">{product.category}</p>
                 <h3>
-                  <Link to={productsPath}>{product.name}</Link>
+                  <Link to={`${portalBase}/viewmore/${product.id}`}>{product.title}</Link>
                 </h3>
                 <div className="shop-product-rating">
                   <span aria-label="Rated 5 out of 5">★★★★★</span>
-                  <small>({product.reviews})</small>
+                  <small>({product.rating?.count || 0})</small>
                 </div>
                 <div className="shop-product-price">
-                  <strong>{product.price}</strong>
-                  {product.oldPrice && <del>{product.oldPrice}</del>}
+                  <strong>{formatCurrency(product.price)}</strong>
                 </div>
               </div>
             </article>
@@ -244,7 +212,7 @@ const Home = ({ portalBase = '/adminportal' }) => {
 
       <section className="shop-promo-grid" aria-label="Featured collections">
         <article className="shop-promo shop-promo-sale">
-          <img
+          <SafeImage
             src={imageUrl('photo-1542291026-7eec264c27ff', 1000)}
             alt=""
             loading="lazy"
@@ -259,7 +227,7 @@ const Home = ({ portalBase = '/adminportal' }) => {
           </div>
         </article>
         <article className="shop-promo shop-promo-collection">
-          <img
+          <SafeImage
             src={imageUrl('photo-1534528741775-53994a69daeb', 1000)}
             alt=""
             loading="lazy"

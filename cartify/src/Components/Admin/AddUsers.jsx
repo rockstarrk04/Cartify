@@ -2,10 +2,16 @@ import { useState } from 'react'
 import '../../assets/style/AddUsers.css'
 import { toast } from 'react-toastify'
 import { useNavigate } from 'react-router-dom'
-import axios from 'axios'
+import { api } from '../../config/api'
+import { hashPassword } from '../../utils/password'
+import { validateUser } from '../../utils/validation'
+import ConfirmDialog from '../ConfirmDialog'
 
 const AddUsers = () => {
   const navigate = useNavigate()
+  const [errors, setErrors] = useState({})
+  const [confirmOpen, setConfirmOpen] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const [formdata, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -31,21 +37,41 @@ const AddUsers = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
 
+    const nextErrors = validateUser(formdata)
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length > 0) return
+
     if (formdata.password !== confirmPassword) {
-      toast.error('Passwords do not match')
+      setErrors({ confirmPassword: 'Passwords do not match' })
       return
     }
+    setConfirmOpen(true)
+  }
 
-    const confirmed = window.confirm("Do you want to add this User ?")
-    if (!confirmed) return
-
+  const addUser = async () => {
+    setConfirmOpen(false)
+    setSubmitting(true)
     try {
-      await axios.post("http://localhost:4000/users/", formdata)
+      const response = await api.get('/users')
+      const duplicate = response.data.some(
+        (user) => user.email?.trim().toLowerCase() === formdata.email.trim().toLowerCase()
+      )
+      if (duplicate) {
+        setErrors({ email: 'A user with this email already exists.' })
+        toast.error('A user with this email already exists.')
+        return
+      }
+
+      const passwordHash = await hashPassword(formdata.password)
+      const safeUser = { ...formdata }
+      delete safeUser.password
+      await api.post('/users', { ...safeUser, passwordHash })
       toast.success('User added successfully!')
       navigate('/adminportal/users')
-    } catch (error) {
-      console.error("Error Adding User :", error)
-      toast.error("Failed to add user")
+    } catch {
+      toast.error('Failed to add user. Please try again.')
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -167,10 +193,24 @@ const AddUsers = () => {
             />
           </label>
 
-          <button type="submit">Add User</button>
+          {errors.confirmPassword && <p role="alert">{errors.confirmPassword}</p>}
+          {Object.values(errors).filter(Boolean).map((error) => (
+            <p role="alert" key={error}>{error}</p>
+          ))}
+          <button type="submit" disabled={submitting}>
+            {submitting ? 'Adding...' : 'Add User'}
+          </button>
 
         </form>
       </div>
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Add this user?"
+        description={`Create an account for ${formdata.firstName} ${formdata.lastName}?`}
+        confirmLabel="Add user"
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={addUser}
+      />
     </div>
   )
 }

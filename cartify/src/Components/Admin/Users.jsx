@@ -1,20 +1,22 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import axios from 'axios'
 import '../../assets/style/Users.css'
 import DeleteIcon from '@mui/icons-material/Delete';
 import { toast } from 'react-toastify';
+import ConfirmDialog from '../ConfirmDialog'
+import { api } from '../../config/api'
 
 const Users = () => {
   const navigate = useNavigate()
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
+  const [pendingDelete, setPendingDelete] = useState(null)
 
   useEffect(() => {
     let active = true
 
-    axios.get('http://localhost:4000/users/')
+    api.get('/users')
       .then(res => {
         if (active) setUsers(res.data)
       })
@@ -66,17 +68,14 @@ const Users = () => {
     })
   }
   
-  const handleDelete = async (userId, firstName) => {
-    const confirmed = window.confirm(`Do you want to delete ${firstName}'s data ?`)
-    if (!confirmed) {
-      toast.info(`${firstName}'s data is not Deleted`)
-      return
-    }
-
+  const handleDelete = async () => {
+    if (!pendingDelete) return
+    const { id: userId, firstName } = pendingDelete
     try {
-      await axios.delete(`http://localhost:4000/users/${userId}`)
+      await api.delete(`/users/${userId}`)
       setUsers(currentUsers => currentUsers.filter(user => user.id !== userId))
       toast.success(`${firstName}'s data is Deleted`)
+      setPendingDelete(null)
     } catch (error) {
       console.error(`Failed to delete ${firstName}'s data:`, error)
       toast.error(`Failed to delete ${firstName}'s data. Please try again.`)
@@ -84,6 +83,7 @@ const Users = () => {
   }
 
   return (
+    <>
     <div className="users">
       <div className="users-container">
 
@@ -92,7 +92,6 @@ const Users = () => {
             <h1>User Management</h1>
             <p>Manage and view all registered users</p>
           </div>
-
           <button
             className="add-user-button"
             onClick={() => navigate('/adminportal/addusers')}
@@ -168,7 +167,7 @@ const Users = () => {
 
                       <td>{user.contactNumber || '-'}</td>
                       <td>{user.email || '-'}</td>
-                      <td onClick={() => alert(user.password)}>**********</td>
+                      <td>**********</td>
                       <td>{user.place || '-'}</td>
                       <td>{formatDate(user.dateOfBirth)}</td>
                       <td>
@@ -176,7 +175,15 @@ const Users = () => {
                           {getAge(user.dateOfBirth)}
                         </span>
                       </td>
-                      <td className="delete-icon-cell" onClick={() => handleDelete(user.id,user.firstName)}><DeleteIcon/></td>
+                      <td className="delete-icon-cell">
+                        <button
+                          type="button"
+                          aria-label={`Delete ${user.firstName || 'user'}`}
+                          onClick={() => setPendingDelete({ id: user.id, firstName: user.firstName })}
+                        >
+                          <DeleteIcon />
+                        </button>
+                      </td>
                     </tr>
                   ))
                 )}
@@ -187,6 +194,20 @@ const Users = () => {
 
       </div>
     </div>
+    <ConfirmDialog
+      open={Boolean(pendingDelete)}
+      title="Delete this user?"
+      description={
+        pendingDelete
+          ? `Remove ${pendingDelete.firstName || 'this user'}'s account permanently?`
+          : ''
+      }
+      confirmLabel="Delete user"
+      destructive
+      onCancel={() => setPendingDelete(null)}
+      onConfirm={handleDelete}
+    />
+    </>
   )
 }
 

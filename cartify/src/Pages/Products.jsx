@@ -1,7 +1,9 @@
-import axios from 'axios';
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import '../assets/style/Products.css'
+import { api } from '../config/api'
+import { formatCurrency } from '../utils/format'
+import SafeImage from '../Components/SafeImage'
 
 const Products = ({ isAdmin = false }) => {
   const portalBase = isAdmin ? '/adminportal' : '/usersportal'
@@ -13,7 +15,7 @@ const Products = ({ isAdmin = false }) => {
   useEffect(() => {
     let active = true
 
-    axios.get('http://localhost:4000/products')
+    api.get('/products')
       .then(response => {
         if (active) setProducts(response.data)
       })
@@ -85,13 +87,13 @@ const Products = ({ isAdmin = false }) => {
           {filteredProducts.map(({ id, title, category, price, rating, image }) => (
             <div className='card' key={id}>
               <div className='category'>{category}</div>
-              <img src={image} alt={title} />
+              <SafeImage src={image} alt={title} />
               <div className="title">{title}</div>
               <div className='box'>
                 <div className='rating'>{rating.rate}</div>
                 <div className='rating'>{rating.count}</div>
               </div>
-              <div className='price'>Rs.{price}.00/-</div>
+              <div className='price'>{formatCurrency(price)}</div>
               <div className="btn">
                 <button type='button' onClick={() => handleViewmorebtn(id)}>
                   View More

@@ -1,12 +1,18 @@
-import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import '../assets/style/Viewmore.css';
 import { toast } from 'react-toastify';
+import { api } from '../config/api'
+import { useAuth } from '../context/useAuth'
+import { formatCurrency } from '../utils/format'
+import ConfirmDialog from '../Components/ConfirmDialog'
+import SafeImage from '../Components/SafeImage'
 
 const ViewMore = ({ isAdmin = false }) => {
   const { id: productId } = useParams();
   const navigate = useNavigate();
+  const { session } = useAuth()
+  const [confirmAction, setConfirmAction] = useState(null)
 
   const productsPath = isAdmin
     ? '/adminportal/products'
@@ -24,19 +30,15 @@ const ViewMore = ({ isAdmin = false }) => {
   useEffect(() => {
     const controller = new AbortController();
 
-    setLoading(true);
-    setError('');
-    setProduct(null);
-
-    axios.get(`http://localhost:4000/products/${productId}`, {
-      signal: controller.signal
+    api.get(`/products/${productId}`, {
+      signal: controller.signal,
     })
       .then(response => {
         setProduct(response.data);
         setLoading(false);
       })
       .catch(error => {
-        if (axios.isCancel(error)) return;
+        if (error.code === 'ERR_CANCELED') return;
 
         console.error('Failed to load product:', error);
 
@@ -54,21 +56,11 @@ const ViewMore = ({ isAdmin = false }) => {
 
   // Delete product
   const handleDelete = async () => {
-    const confirmed = window.confirm(
-      'Do you want to delete this product?'
-    );
-
-    if (!confirmed) {
-      toast.info('Product is not deleted');
-      return;
-    }
-
+    setConfirmAction(null)
     setDeleting(true);
 
     try {
-      await axios.delete(
-        `http://localhost:4000/products/${productId}`
-      );
+      await api.delete(`/products/${productId}`);
 
       toast.success('Product is deleted');
       navigate(productsPath);
@@ -83,34 +75,26 @@ const ViewMore = ({ isAdmin = false }) => {
   // Add product to cart
 
   const handleAddCart = async () => {
-    const confirmed = window.confirm(
-      'Do you want to add this product to cart?'
-    );
-
-    if (!confirmed) {
-      toast.info('Product not added to cart');
-      return;
-    }
-
+    setConfirmAction(null)
     setAddingToCart(true);
 
     try {
       // Get existing cart products
-      const response = await axios.get(
-        'http://localhost:4000/carts'
-      );
+      const response = await api.get('/carts', {
+        params: { userId: session.id },
+      });
 
       const cartItems = response.data;
 
       // Check whether the product already exists
       const existingProduct = cartItems.find(
-        item => item.id === product.id
+        item => item.productId === product.id && item.userId === session.id
       );
 
       if (existingProduct) {
         // Update existing product quantity
-        await axios.patch(
-          `http://localhost:4000/carts/${existingProduct.id}`,
+        await api.patch(
+          `/carts/${existingProduct.id}`,
           {
             quantity: existingProduct.quantity + 1
           }
@@ -119,8 +103,11 @@ const ViewMore = ({ isAdmin = false }) => {
         toast.success('Product quantity updated in cart!');
       } else {
         // Add new product to cart
-        await axios.post('http://localhost:4000/carts', {
-          ...product,
+        const { id: productId, ...cartProduct } = product
+        await api.post('/carts', {
+          ...cartProduct,
+          productId,
+          userId: session.id,
           quantity: 1
         });
 
@@ -196,7 +183,7 @@ const ViewMore = ({ isAdmin = false }) => {
             </div>
 
             <div className="image">
-              <img src={image} alt={title} />
+              <SafeImage src={image} alt={title} />
             </div>
           </div>
 
@@ -223,13 +210,13 @@ const ViewMore = ({ isAdmin = false }) => {
             </div>
 
             <div className="price">
-              Rs.{price}.00/-
+              {formatCurrency(price)}
             </div>
 
             {isAdmin && (
               <button
                 type="button"
-                onClick={handleDelete}
+                onClick={() => setConfirmAction('delete')}
                 disabled={deleting}
               >
                 {deleting ? 'Deleting...' : 'Delete Product'}
@@ -239,7 +226,7 @@ const ViewMore = ({ isAdmin = false }) => {
             {!isAdmin && (
               <button
                 type="button"
-                onClick={handleAddCart}
+                onClick={() => setConfirmAction('cart')}
                 disabled={addingToCart}
               >
                 {addingToCart ? 'Adding...' : 'Add to Cart'}
@@ -247,6 +234,19 @@ const ViewMore = ({ isAdmin = false }) => {
             )}
 
           </div>
+          <ConfirmDialog
+            open={confirmAction !== null}
+            title={confirmAction === 'delete' ? 'Delete this product?' : 'Add to cart?'}
+            description={
+              confirmAction === 'delete'
+                ? `Remove ${title || 'this product'} from the catalog?`
+                : `Add ${title || 'this product'} to your cart?`
+            }
+            confirmLabel={confirmAction === 'delete' ? 'Delete product' : 'Add to cart'}
+            destructive={confirmAction === 'delete'}
+            onCancel={() => setConfirmAction(null)}
+            onConfirm={confirmAction === 'delete' ? handleDelete : handleAddCart}
+          />
         </div>
       </div>
     </>

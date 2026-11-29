@@ -1,0 +1,746 @@
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --page: #f7f8f6;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-soft: #f0f3f0;
+  --text: #19251f;
+  --muted: #68766e;
+  --line: #e2e8e3;
+  --brand: #34715d;
+  --brand-hover: #285946;
+  --brand-soft: #e7f1ec;
+  --accent: #d76547;
+  --shadow: 0 16px 42px rgba(27, 45, 35, 0.08);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #141a18;
+  --surface: #1c2421;
+  --surface-raised: #222c28;
+  --surface-soft: #29332f;
+  --text: #edf3ef;
+  --muted: #a2b0a8;
+  --line: #34413b;
+  --brand: #82c5a6;
+  --brand-hover: #a0d8bc;
+  --brand-soft: #263d32;
+  --accent: #f08a6b;
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+}
+
+html {
+  min-width: 320px;
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand) 48%, transparent);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--text);
+  background: color-mix(in srgb, var(--brand) 25%, transparent);
+}
+
+.theme-toggle {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 1100;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--brand);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: 76px;
+  padding: 10px clamp(20px, 5vw, 72px);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--text);
+  box-shadow: 0 4px 18px rgba(24, 38, 30, 0.035);
+  backdrop-filter: blur(18px);
+}
+
+.navbar .logo {
+  max-width: 190px;
+}
+
+.navbar .logo img {
+  width: 170px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.navbar .links ul {
+  gap: clamp(14px, 2.4vw, 32px);
+}
+
+.navbar .links ul li a,
+.navbar .nav-logout {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+  transition: color 160ms ease;
+}
+
+.navbar .links ul li a:hover,
+.navbar .links ul li a.active,
+.navbar .nav-logout:hover {
+  color: var(--brand);
+}
+
+.navbar .nav-logout {
+  padding: 8px 0;
+}
+
+.navbar .mobile-menu-button {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.navbar .mobile-menu-button span {
+  background: var(--text);
+}
+
+.landingPage {
+  min-height: 100vh;
+  height: auto;
+  padding: 52px 20px;
+  background:
+    radial-gradient(ellipse at 15% 15%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 34%),
+    radial-gradient(ellipse at 90% 85%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 32%),
+    var(--page);
+  color: var(--text);
+  background-attachment: scroll;
+}
+
+.landingPage > .container {
+  width: min(100%, 470px);
+  height: auto;
+  min-height: 0;
+  gap: 20px;
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: none;
+  animation: none;
+}
+
+.landingPage .btnbox {
+  margin: 0;
+}
+
+.landingPage .btnbox button {
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.landingPage .btnbox button:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+  transform: none;
+}
+
+.landingPage .btnbox button.right,
+.landingPage .btnbox button.left {
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+}
+
+.landingPage .formbox {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+  backdrop-filter: none;
+}
+
+.landingPage .formbox h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.55rem, 5vw, 1.9rem);
+  letter-spacing: -0.045em;
+}
+
+.landingPage .formbox form {
+  gap: 12px;
+}
+
+.landingPage .formbox input,
+.add-product input,
+.add-product textarea,
+.add-product select,
+.add-users input {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.landingPage .formbox input {
+  padding: 0 15px;
+}
+
+.landingPage .formbox input:focus,
+.add-product input:focus,
+.add-product textarea:focus,
+.add-product select:focus,
+.add-users input:focus {
+  border-color: var(--brand);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent);
+}
+
+.landingPage .formbox input::placeholder,
+.add-product input::placeholder,
+.add-product textarea::placeholder,
+.add-users input::placeholder {
+  color: var(--muted);
+}
+
+.landingPage .formbox button,
+.add-product .submit-btn,
+.add-users form button {
+  min-height: 48px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--brand);
+  color: #fff;
+  box-shadow: none;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.landingPage .formbox button:hover,
+.add-product .submit-btn:hover,
+.add-users form button:hover {
+  background: var(--brand-hover);
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+.landingPage .formbox button:disabled,
+.add-product .submit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+}
+
+.landingPage .forgetten-password a {
+  color: var(--brand);
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.landingPage .forgetten-password a:hover {
+  text-decoration: underline;
+}
+
+.forget-password-card,
+.page-not-found-card {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.forget-password-card h1,
+.page-not-found-card h1 {
+  color: var(--text);
+}
+
+.forget-password-card .forget-password-back,
+.forget-password-card .forget-password-description,
+.forget-password-card .forget-password-footer,
+.forget-password-card form label {
+  color: var(--muted);
+}
+
+.forget-password-card form input {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.forget-password-card .forget-password-footer a,
+.forget-password-card .forget-password-back {
+  color: var(--brand);
+}
+
+.shop-home {
+  --shop-ink: var(--text);
+  --shop-muted: var(--muted);
+  --shop-accent: var(--accent);
+  --shop-line: var(--line);
+  color: var(--text);
+  background: var(--page);
+}
+
+.shop-hero {
+  border-radius: 24px;
+  background: var(--surface-soft);
+}
+
+.shop-benefit-icon {
+  border-color: var(--line);
+}
+
+.shop-category-card {
+  border-radius: 16px;
+}
+
+.shop-product-image {
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+
+.shop-product-badge {
+  border-radius: 999px;
+}
+
+.shop-product-favorite {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.shop-button {
+  border-radius: 999px;
+}
+
+.shop-button-primary {
+  background: var(--brand);
+}
+
+.shop-button-primary:hover {
+  background: var(--brand-hover);
+}
+
+.shop-button-secondary {
+  border-color: var(--line);
+}
+
+.shop-button-secondary:hover {
+  background: var(--surface);
+}
+
+.products {
+  min-height: calc(100vh - 76px);
+  background: var(--page);
+}
+
+.products > h1 {
+  color: var(--text);
+}
+
+.products .head button,
+.products .category-filters .filter-button[aria-pressed="true"],
+.products .card .btn button {
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+}
+
+.products .head button:hover,
+.products .card .btn button:hover {
+  background: var(--brand-hover);
+}
+
+.products .category-filters .filter-button {
+  border-color: var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.products .category-filters .filter-button:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.products .container .card {
+  border-color: var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.products .container .card img {
+  background: var(--surface-soft);
+}
+
+.products .container .card .category {
+  border-color: var(--line);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.products .container .card .title,
+.products .container .card .price {
+  color: var(--text);
+}
+
+.products .container .card .box .rating {
+  border-color: var(--line);
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.products .container .card .price,
+.products .container .card .btn {
+  border-color: var(--line);
+}
+
+.viewmore {
+  background: var(--page);
+}
+
+.viewmore .card {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.viewmore .card .left {
+  background: var(--surface-soft);
+}
+
+.viewmore .card .left .category {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.viewmore .card .right .title {
+  color: var(--text);
+}
+
+.viewmore .card .right .description,
+.viewmore .card .right .box .rating .count {
+  color: var(--muted);
+}
+
+.viewmore .card .right .price {
+  color: var(--brand);
+}
+
+.viewmore .card .close button {
+  background: var(--surface-soft);
+}
+
+.viewmore .card .right > button {
+  border-radius: 11px;
+  background: var(--brand);
+  box-shadow: none;
+}
+
+.viewmore .card .right > button:hover {
+  background: var(--brand-hover);
+  box-shadow: none;
+}
+
+.carts {
+  min-height: calc(100vh - 76px);
+  color: var(--text);
+}
+
+.carts-header p,
+.empty-cart p,
+.cart-item-price {
+  color: var(--muted);
+}
+
+.cart-items,
+.cart-summary,
+.empty-cart {
+  border-color: var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.cart-item,
+.cart-summary .cart-total {
+  border-color: var(--line);
+}
+
+.cart-item img {
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.quantity-controls button {
+  border-color: var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.continue-shopping {
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.continue-shopping:hover {
+  background: var(--brand-hover);
+}
+
+.about-page {
+  --about-ink: var(--text);
+  --about-muted: var(--muted);
+  --about-accent: var(--accent);
+  --about-line: var(--line);
+  color: var(--text);
+  background: var(--page);
+}
+
+.about-page .about-hero {
+  border-radius: 24px;
+  background: var(--surface-soft);
+}
+
+.about-page .about-principle-card {
+  border-color: var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.about-page .about-button {
+  border-radius: 999px;
+}
+
+.about-page .about-cta {
+  border-radius: 22px;
+}
+
+.add-product,
+.add-users,
+.users {
+  background: var(--page);
+  color: var(--text);
+}
+
+.add-product .form-container,
+.add-users .formbox,
+.users .stat-card,
+.users .display-users {
+  border-color: var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+.add-product .form-container .form-header h2,
+.add-users .formbox .form-header h2,
+.add-product .rating-section h3,
+.users .head h1,
+.users .stat-card h2,
+.users .table-heading h2 {
+  color: var(--text);
+}
+
+.add-product .form-container .form-header p,
+.add-product .form-container label,
+.add-users .formbox label,
+.users .head p,
+.users .stat-card h3 {
+  color: var(--muted);
+}
+
+.add-product .rating-section {
+  border-color: var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.add-product .form-container input,
+.add-product .form-container textarea,
+.add-product .form-container select,
+.add-users .formbox input {
+  border-color: var(--line);
+  background: var(--page);
+  color: var(--text);
+}
+
+.add-product .submit-btn,
+.add-users .formbox form button,
+.users .add-user-button {
+  border-radius: 10px;
+  background: var(--brand);
+  box-shadow: none;
+}
+
+.add-product .submit-btn:hover,
+.add-users .formbox form button:hover,
+.users .add-user-button:hover {
+  background: var(--brand-hover);
+  box-shadow: none;
+}
+
+.users .display-users thead th {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.users .display-users tbody td {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.users .display-users tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+.users .table-heading span {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.confirm-dialog {
+  border-color: var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.confirm-dialog h2 {
+  color: var(--text);
+}
+
+.confirm-dialog p {
+  color: var(--muted);
+}
+
+.confirm-dialog-actions button {
+  border-color: var(--line);
+  border-radius: 9px;
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    min-height: 68px;
+    padding: 8px 18px;
+  }
+
+  .navbar .links {
+    border-color: var(--line);
+    background: var(--surface);
+  }
+
+  .navbar .links ul {
+    align-items: flex-start;
+  }
+
+  .navbar .logo img {
+    width: 145px;
+    height: 48px;
+  }
+
+  .landingPage {
+    padding: 24px 16px;
+  }
+
+  .theme-toggle {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

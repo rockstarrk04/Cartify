@@ -355,7 +355,7 @@
       "lastName": "Kumar",
       "contactNumber": "9876543210",
       "email": "ram@gmail.com",
-      "password": "1234567890",
+      "passwordHash": "c775e7b757ede630cd0aa1113bd102661ab38829ca52a6422ab782862f268646",
       "dateOfBirth": "2004-03-04",
       "place": "Bengaluru",
       "id": 1
@@ -365,7 +365,7 @@
       "lastName": "Sharma",
       "contactNumber": "9876543211",
       "email": "priya@gmail.com",
-      "password": "priya12345",
+      "passwordHash": "950ef729cf34dd0b1726aa5e2b72caa3d0c3d5eb7954754e9e74678054645945",
       "dateOfBirth": "2002-06-15",
       "place": "Mumbai",
       "id": 2
@@ -375,7 +375,7 @@
       "lastName": "Reddy",
       "contactNumber": "9876543212",
       "email": "arun@gmail.com",
-      "password": "arun123456",
+      "passwordHash": "f59d98b317e8e059cae86df0a8ddb0c7f302ae48098890df68efa4abf6590139",
       "dateOfBirth": "2001-09-20",
       "place": "Hyderabad",
       "id": 3
@@ -385,7 +385,7 @@
       "lastName": "Patel",
       "contactNumber": "9876543213",
       "email": "sneha@gmail.com",
-      "password": "sneha12345",
+      "passwordHash": "cc2705169e9cbe2f6f31525c9053707659b24fc141a2376942e2f51e2772232f",
       "dateOfBirth": "2003-01-12",
       "place": "Ahmedabad",
       "id": 4
@@ -395,7 +395,7 @@
       "lastName": "Singh",
       "contactNumber": "9876543214",
       "email": "vikram@gmail.com",
-      "password": "vikram12345",
+      "passwordHash": "fdf830bd42ac92ebf643a0520857a9d05f7fe954cf59b13baf81f6489b28536c",
       "dateOfBirth": "2000-11-25",
       "place": "Delhi",
       "id": 5
@@ -405,7 +405,7 @@
       "lastName": "Verma",
       "contactNumber": "9876543215",
       "email": "ananya@gmail.com",
-      "password": "ananya12345",
+      "passwordHash": "eb70f6ae74e8ee51e6be20b6bc0d38a919390d2b6f7b0d9a1d1960c5cea019c5",
       "dateOfBirth": "2004-07-08",
       "place": "Chennai",
       "id": 6
@@ -413,56 +413,19 @@
   ],
   "carts": [
     {
-      "id": 5,
-      "title": "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet",
-      "price": 695,
-      "description": "From our Legends Collection, the Naga was inspired by the mythical water dragon that protects the ocean's pearl. Wear facing inward to be bestowed with love and abundance, or outward for protection.",
+      "title": "Pierced Owl Rose Gold Plated Stainless Steel Double",
+      "price": 100,
+      "description": "Rose Gold Plated Double Flared Tunnel Plug Earrings. Made of 316L Stainless Steel",
       "category": "jewelery",
-      "image": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_t.png",
+      "image": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_QL65_ML3_t.png",
       "rating": {
-        "rate": 4.6,
-        "count": 400
+        "rate": 1.9,
+        "count": 100
       },
-      "quantity": 1
-    },
-    {
-      "id": 10,
-      "title": "SanDisk SSD PLUS 1TB Internal SSD - SATA III 6 Gb/s",
-      "price": 109,
-      "description": "Easy upgrade for faster boot up, shutdown, application load and response (As compared to 5400 RPM SATA 2.5” hard drive; Based on published specifications and internal benchmarking tests using PCMark vantage scores) Boosts burst write performance, making it ideal for typical PC workloads The perfect balance of performance and reliability Read/write speeds of up to 535MB/s/450MB/s (Based on internal testing; Performance may vary depending upon drive capacity, host device, OS and application.)",
-      "category": "electronics",
-      "image": "https://fakestoreapi.com/img/61U7T1koQqL._AC_SX679_t.png",
-      "rating": {
-        "rate": 2.9,
-        "count": 470
-      },
-      "quantity": 2
-    },
-    {
-      "id": 3,
-      "title": "Mens Cotton Jacket",
-      "price": 55,
-      "description": "great outerwear jackets for Spring/Autumn/Winter, suitable for many occasions, such as working, hiking, camping, mountain/rock climbing, cycling, traveling or other outdoors. Good gift choice for you or your family member. A warm hearted love to Father, husband or son in this thanksgiving or Christmas Day.",
-      "category": "men's clothing",
-      "image": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_t.png",
-      "rating": {
-        "rate": 4.7,
-        "count": 500
-      },
-      "quantity": 1
-    },
-    {
-      "id": 4,
-      "title": "Mens Casual Slim Fit",
-      "price": 15,
-      "description": "The color could be slightly different between on the screen and in practice. / Please note that body builds vary by person, therefore, detailed size information should be reviewed below on the product description.",
-      "category": "men's clothing",
-      "image": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png",
-      "rating": {
-        "rate": 2.1,
-        "count": 430
-      },
-      "quantity": 4
+      "productId": 8,
+      "userId": "1",
+      "quantity": 2,
+      "id": 1
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

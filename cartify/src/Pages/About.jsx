@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import '../assets/style/About.css'
+import SafeImage from '../Components/SafeImage'
 
 const principles = [
   {
@@ -47,7 +48,7 @@ const About = () => {
         </div>
 
         <div className="about-hero-visual">
-          <img
+          <SafeImage
             src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85"
             alt="Friends browsing a clothing rack together"
             fetchPriority="high"

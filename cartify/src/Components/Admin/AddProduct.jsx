@@ -1,11 +1,16 @@
 import { useState } from 'react'
-import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import '../../assets/style/AddProduct.css'
+import { api } from '../../config/api'
+import { validateProduct } from '../../utils/validation'
+import ConfirmDialog from '../ConfirmDialog'
 
 const AddProduct = () => {
   const navigate = useNavigate()
+  const [errors, setErrors] = useState({})
+  const [confirmOpen, setConfirmOpen] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const [product, setProduct] = useState({
     title: '',
     price: '',
@@ -39,7 +44,15 @@ const AddProduct = () => {
 
 const handleSubmit = async (e) => {
   e.preventDefault()
+  const nextErrors = validateProduct(product)
+  setErrors(nextErrors)
+  if (Object.keys(nextErrors).length > 0) return
+  setConfirmOpen(true)
+}
 
+const addProduct = async () => {
+  setConfirmOpen(false)
+  setSubmitting(true)
   const newProduct = {
     ...product,
     price: Number(product.price),
@@ -49,20 +62,14 @@ const handleSubmit = async (e) => {
     }
   }
 
-  const bool = window.confirm('Do you want to add this product?')
-
-  if (bool) {
-    try {
-      await axios.post('http://localhost:4000/products/', newProduct)
-
+  try {
+      await api.post('/products', newProduct)
       toast.success('Product is added')
       navigate('/adminportal/products')
-    } catch (error) {
-      console.error('Error adding product:', error)
+    } catch {
       toast.error('Failed to add product')
-    }
-  } else {
-    toast.info('Product is not added')
+  } finally {
+    setSubmitting(false)
   }
 }
 
@@ -182,9 +189,22 @@ const handleSubmit = async (e) => {
             </div>
           </div>
 
-          <button className="submit-btn" type="submit">Add Product</button>
+          {Object.values(errors).filter(Boolean).map((error) => (
+            <p role="alert" key={error}>{error}</p>
+          ))}
+          <button className="submit-btn" type="submit" disabled={submitting}>
+            {submitting ? 'Adding...' : 'Add Product'}
+          </button>
         </form>
       </div>
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Add this product?"
+        description={`Publish ${product.title || 'this product'} to the catalog?`}
+        confirmLabel="Add product"
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={addProduct}
+      />
     </div>
   )
 }

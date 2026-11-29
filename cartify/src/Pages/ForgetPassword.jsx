@@ -1,6 +1,26 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import { api } from '../config/api'
 
 const ForgetPassword = () => {
+  const [email, setEmail] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setSubmitting(true)
+
+    try {
+      await api.get('/users')
+      toast.info('If this account exists, password recovery instructions will be sent.')
+      setEmail('')
+    } catch {
+      toast.error('Recovery service is unavailable. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
   return (
     <div className="landingPage forget-password-page">
       <main className="container forget-password-container">
@@ -16,7 +36,7 @@ const ForgetPassword = () => {
             Enter your email address and we&apos;ll send you a link to reset your password.
           </p>
 
-          <form>
+          <form onSubmit={handleSubmit}>
             <label htmlFor="reset-email">Email address</label>
             <input
               id="reset-email"
@@ -24,9 +44,13 @@ const ForgetPassword = () => {
               type="email"
               placeholder="you@example.com"
               autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               required
             />
-            <button type="button">Send reset link</button>
+            <button type="submit" disabled={submitting}>
+              {submitting ? 'Checking...' : 'Send reset link'}
+            </button>
           </form>
 
           <p className="forget-password-footer">

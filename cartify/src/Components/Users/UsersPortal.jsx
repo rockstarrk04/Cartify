@@ -3,6 +3,7 @@ import Home from '../../Pages/Home'
 import Products from '../../Pages/Products'
 import ViewMore from '../../Pages/ViewMore'
 import About from '../../Pages/About'
+import Carts from '../../Pages/Carts'
 import PageNotFound from '../PageNotFound'
 
 const UsersPortal = () => {
@@ -11,6 +12,7 @@ const UsersPortal = () => {
       <Route element={<Home portalBase="/usersportal" />} path='/'/>
       <Route element={<Products/>} path='/products'/>
       <Route element={<ViewMore/>} path='/viewmore/:id'/>
+      <Route element={<Carts/>} path='/carts'/>
       <Route element={<About/>} path='/about'/>
       <Route element={<PageNotFound/>} path='*'/>
     </Routes>

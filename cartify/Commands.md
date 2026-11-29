@@ -1,0 +1,1 @@
+<!-- npx json-server --watch src/jsonData/appdata.json --port 4000 --> it is used to run json server

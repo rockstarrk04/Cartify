@@ -27,6 +27,77 @@
       object-fit: cover;
       object-position: center;
     }
+
+    .mobile-menu-button {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      border: 1px solid #e5e1dc;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+    }
+
+    .mobile-menu-button span {
+      width: 100%;
+      height: 2px;
+      display: block;
+      margin: 4px 0;
+      background: #24211f;
+    }
+
+    .nav-logout {
+      border: 0;
+      background: transparent;
+      color: #55514d;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .navbar {
+        position: relative;
+        height: 72px;
+        min-height: 72px;
+        padding: 10px 20px;
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .navbar .logo img {
+        width: 150px;
+        height: 52px;
+      }
+
+      .mobile-menu-button {
+        display: block;
+      }
+
+      .navbar .links {
+        position: absolute;
+        z-index: 50;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        display: none;
+        padding: 16px 20px 20px;
+        background: white;
+        border-bottom: 1px solid #eeeae6;
+        box-shadow: 0 16px 30px rgba(36, 33, 31, 0.12);
+      }
+
+      .navbar .links.is-open {
+        display: block;
+      }
+
+      .navbar .links ul {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
   }
 
   .links {

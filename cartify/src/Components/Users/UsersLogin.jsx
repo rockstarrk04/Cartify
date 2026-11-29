@@ -1,22 +1,23 @@
 
-import axios from 'axios'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
+import { useAuth } from '../../context/useAuth'
+import { api } from '../../config/api'
 
 const UsersLogin = () => {
   let navigate = useNavigate()
+  const { loginUser } = useAuth()
+  const [submitting, setSubmitting] = useState(false)
 
-  const [userdata, setUserData] = useState([])
   const [usersStatus, setUsersStatus] = useState('loading')
 
   useEffect(() => {
     let active = true
 
-    axios.get('http://localhost:4000/users')
-      .then(response => {
+    api.get('/users')
+      .then(() => {
         if (active) {
-          setUserData(response.data)
           setUsersStatus('success')
         }
       })
@@ -32,10 +33,6 @@ const UsersLogin = () => {
     }
   }, [])
 
-  // Collect all email and password
-  let allUserEmail = userdata.map(elem => elem.email)
-  let allUserPassword = userdata.map(elem => elem.password)
-
   // Collect input values
   let [formdata, setFormdata] = useState({
     email: "",
@@ -49,41 +46,26 @@ const UsersLogin = () => {
     })
   }
 
-  let handleSubmit = (e) => {
+  let handleSubmit = async (e) => {
     e.preventDefault()
+    setSubmitting(true)
 
-    let { email, password } = formdata
+    try {
+      const result = await loginUser(formdata.email, formdata.password)
+      if (!result.ok) {
+        toast.error(result.message)
+        setFormdata({ email: '', password: '' })
+        return
+      }
 
-    // Check email and password indexes
-    let emailIndex = allUserEmail.indexOf(email)
-    let passwordIndex = allUserPassword.indexOf(password)
-
-    // Check whether both belong to the same user
-    let user = userdata.find(
-      elem => elem.email === email && elem.password === password
-    )
-
-    if (user) {
       toast.success("Login Successful!")
-
-      // Navigate to dashboard
       navigate('/usersportal')
-
-    } else if (emailIndex === -1) {
-      toast.error("Email Not Found!")
-
-    } else if (passwordIndex === -1) {
-      toast.error("Incorrect Password!")
-
-    } else {
-      toast.error("Email and Password Do Not Match!")
+    } catch {
+      toast.error('Unable to sign in. Please try again.')
+    } finally {
+      setSubmitting(false)
+      setFormdata({ email: '', password: '' })
     }
-
-    // Clear form
-    setFormdata({
-      email: "",
-      password: ""
-    })
   }
 
   return (
@@ -115,8 +97,12 @@ const UsersLogin = () => {
         {usersStatus === 'error' && (
           <p role="alert">Unable to load users. Please try again later.</p>
         )}
-        <button type="submit" disabled={usersStatus !== 'success'}>
-          {usersStatus === 'loading' ? 'Loading users...' : 'User Login'}
+        <button type="submit" disabled={usersStatus !== 'success' || submitting}>
+          {submitting
+            ? 'Signing in...'
+            : usersStatus === 'loading'
+              ? 'Loading users...'
+              : 'User Login'}
         </button>
       </form>
     </>
